@@ -1,0 +1,26 @@
+{
+  "name": "px-mart-erp-sales-marketing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "全聯（PX Mart）ERP — 銷售與行銷管理模組（門市 POS、全聯小時達、惜食光動態定價、FEFO 補貨上架、報廢單與財務分錄拋轉）",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.3"
+  }
+}
