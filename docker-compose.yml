@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: px-mart-erp-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root2026}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-px_mart_erp}
+      MYSQL_USER: ${MYSQL_USER:-pxmart_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pxmart2026}
+      TZ: Asia/Taipei
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - px_mart_mysql_data:/var/lib/mysql
+      - ./db/px_mart_erp_full_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: px-mart-erp-phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: ${MYSQL_USER:-pxmart_user}
+      PMA_PASSWORD: ${MYSQL_PASSWORD:-pxmart2026}
+    ports:
+      - "8080:80"
+
+volumes:
+  px_mart_mysql_data:

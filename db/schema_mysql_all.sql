@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS suppliers (
     contact_name VARCHAR(128) NOT NULL COMMENT '聯絡人',
     phone VARCHAR(128) NOT NULL COMMENT '聯絡電話',
     address TEXT NOT NULL COMMENT '供應商地址',
-    payment_terms DECIMAL(12,2) NOT NULL COMMENT '付款條件',
+    payment_terms VARCHAR(128) NOT NULL COMMENT '付款條件',
     supplier_status VARCHAR(32) NOT NULL CHECK (supplier_status IN ('ACTIVE', 'SUSPENDED', 'TERMINATED')) COMMENT '合作狀態'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='供應商資料表';
 
@@ -303,7 +303,7 @@ CREATE TABLE IF NOT EXISTS stock_count_items (
     book_qty INTEGER NOT NULL COMMENT '帳面庫存數量',
     actual_qty INTEGER NOT NULL COMMENT '實際盤點數量',
     difference_qty INTEGER NOT NULL COMMENT '盤盈虧數量（實際減帳面）',
-    difference_reason DECIMAL(12,2) COMMENT '盤盈虧原因',
+    difference_reason TEXT COMMENT '盤盈虧原因',
     CONSTRAINT fk_stock_count_items_stock_count_id FOREIGN KEY (stock_count_id) REFERENCES stock_counts(id),
     CONSTRAINT fk_stock_count_items_inventory_id FOREIGN KEY (inventory_id) REFERENCES inventory(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='庫存盤點明細表';
